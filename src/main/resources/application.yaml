@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: TechTrack
+  datasource:
+    url: jdbc:mysql://localhost:3306/techtrack?createDatabaseIfNotExist=true
+    username: root
+    password: admin123
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-access-token-time: 100
+    expiration-refresh-token-time: 604800

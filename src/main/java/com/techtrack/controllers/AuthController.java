@@ -1,6 +1,5 @@
 package com.techtrack.controllers;
 
-import com.techtrack.dtos.AngajatDto;
 import com.techtrack.dtos.JwtResponse;
 import com.techtrack.dtos.LoginRequest;
 import com.techtrack.services.AuthServices;

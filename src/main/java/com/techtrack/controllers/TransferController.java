@@ -2,17 +2,11 @@ package com.techtrack.controllers;
 
 import com.techtrack.dtos.TransferDto;
 import com.techtrack.dtos.UpdateTransferDto;
-import com.techtrack.exception.AngajatNotFoundException;
-import com.techtrack.exception.EchipamentNotFoundException;
-import com.techtrack.exception.TransferNotFoundException;
 import com.techtrack.services.TransferServices;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Map;
 
 @RestController
 @RequestMapping("/transfer")

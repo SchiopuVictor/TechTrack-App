@@ -2,20 +2,14 @@ package com.techtrack.controllers;
 
 import com.techtrack.dtos.MentenantaDto;
 import com.techtrack.dtos.UpdateMentenantaDto;
-import com.techtrack.entity.Mentenanta;
 import com.techtrack.entity.Status;
-import com.techtrack.exception.EchipamentNotFoundException;
-import com.techtrack.exception.MentenantaStatusNotFoundException;
 import com.techtrack.services.MentenantaServices;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @AllArgsConstructor
 @RestController

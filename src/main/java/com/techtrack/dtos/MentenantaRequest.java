@@ -17,8 +17,7 @@ import java.time.LocalDate;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-
-public class MentenantaDto {
+public class MentenantaRequest {
     @NotNull(message = "complete this field")
     private Long echipamentId;
     @NotEmpty(message = "this must be completed")

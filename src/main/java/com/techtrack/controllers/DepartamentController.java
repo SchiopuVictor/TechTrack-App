@@ -19,15 +19,16 @@ public class DepartamentController {
 
     @PostMapping
     public ResponseEntity<DepartamentResponse> createDepartament(
-            @Valid @RequestBody DepartamentRequest request) {
+            @Valid @RequestBody DepartamentRequest request)
+    {
         return ResponseEntity.ok().body(DepartamentMapper
                 .toDto(departamentServices.createDepartament(request)));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<DepartamentResponse> getDepartament(
-            @PathVariable Long id
-    ) {
+            @PathVariable Long id)
+    {
         return ResponseEntity.ok().body(DepartamentMapper
                 .toDto(departamentServices.getDepartament(id)));
     }
@@ -35,24 +36,29 @@ public class DepartamentController {
     @PutMapping("/{id}")
     public ResponseEntity<DepartamentResponse> updateDepartament(
             @PathVariable Long id,
-            @Valid @RequestBody DepartamentResponse request) {
+            @Valid @RequestBody DepartamentResponse request)
+    {
         return ResponseEntity.ok().body(DepartamentMapper
                 .toDto(departamentServices.updateDepartament(request,id)));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteDepartament(
-            @PathVariable Long id) {
+            @PathVariable Long id)
+    {
         departamentServices.deleteDepartament(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/denumire")
     public ResponseEntity<?> getDepartamentsByDenumire(
-            @RequestParam String denumire) {
+            @RequestParam String denumire)
+    {
         List<DepartamentResponse> denumireDto = departamentServices
                 .getDepartamentByDenumire(denumire)
-                .stream().map(DepartamentMapper::toDto).toList();
+                .stream()
+                .map(DepartamentMapper::toDto)
+                .toList();
         return ResponseEntity.ok().body(denumireDto);
     }
 

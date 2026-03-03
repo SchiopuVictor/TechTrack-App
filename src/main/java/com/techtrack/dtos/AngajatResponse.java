@@ -1,6 +1,6 @@
 package com.techtrack.dtos;
 
-import com.techtrack.anotations.Lowercase;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.techtrack.entity.Functie;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotEmpty;
@@ -12,9 +12,9 @@ import lombok.NoArgsConstructor;
 
 @Data
 @Builder
-@NoArgsConstructor
 @AllArgsConstructor
-public class AngajatDto {
+@NoArgsConstructor
+public class AngajatResponse {
     @NotEmpty(message = "this must be completed!!")
     private String nume;
     @NotEmpty(message = "this must have a last Name!!")
@@ -22,7 +22,9 @@ public class AngajatDto {
     private Functie functie;
     @Email(message = "this must be an email!!")
     private String email;
+    @JsonIgnore
+    private String password;
     @NotNull(message = "complete this field")
-    private Long departament_id;
+    private String departament_id;
 
 }

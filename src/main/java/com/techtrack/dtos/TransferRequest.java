@@ -14,10 +14,9 @@ import java.time.LocalDate;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-
-public class TransferDto {
+public class TransferRequest {
     @NotNull(message = "complete this field")
-    private Long echipament;
+    private long echipament;
     @NotEmpty(message = "Enter the correct previous location!!")
     private String locatieVeche;
     @NotEmpty(message = "Enter the correct new location!!")

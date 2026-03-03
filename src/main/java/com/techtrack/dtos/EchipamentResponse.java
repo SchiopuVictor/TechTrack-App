@@ -6,12 +6,19 @@ import com.techtrack.entity.Stare;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 
 @Data
-public class UpdateEchipamentDto {
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+
+public class EchipamentResponse {
     @NotEmpty(message = "this field is important!!")
     private String denumire;
     @NotEmpty(message = "this must be completed")
@@ -26,7 +33,7 @@ public class UpdateEchipamentDto {
     @Positive(message = "mai mare ca 0")
     private double valoare;
     @NotNull(message = "complete this field")
-    private Long locatieId;
+    private String locatieId;
     @NotNull(message = "complete this field")
-    private Long angajat_responsabil_id;
+    private String angajat_responsabil_id;
 }

@@ -1,27 +1,28 @@
 package com.techtrack.mapper;
 
-import com.techtrack.dtos.AngajatDto;
-import com.techtrack.dtos.RegisterAngajatRequest;
+import com.techtrack.dtos.AngajatRequest;
+import com.techtrack.dtos.AngajatResponse;
 import com.techtrack.entity.Angajat;
 
 
 public class AngajatMapper {
-    public static AngajatDto toDto(Angajat angajat) {
-        return AngajatDto.builder()
+    public static AngajatResponse toDto(Angajat angajat) {
+        return AngajatResponse.builder()
                 .email(angajat.getEmail())
                 .nume(angajat.getNume())
                 .functie(angajat.getFunctie())
+
                 .prenume(angajat.getPrenume())
-                .departament_id(angajat.getDepartament().getId())
+                .departament_id(angajat.getDepartament().getDenumire())
                 .build();
     }
-    public static Angajat toEntity(RegisterAngajatRequest angajat) {
+    public static Angajat toEntity(AngajatRequest angajat) {
         return Angajat.builder()
                 .email(angajat.getEmail())
+                .password(angajat.getPassword())
                 .nume(angajat.getNume())
                 .functie(angajat.getFunctie())
                 .prenume(angajat.getPrenume())
-                .password(angajat.getPassword())
                 .build();
     }
 

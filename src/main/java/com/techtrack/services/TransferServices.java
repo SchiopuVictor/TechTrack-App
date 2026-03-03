@@ -1,10 +1,9 @@
 package com.techtrack.services;
 
-import com.techtrack.dtos.TransferDto;
-import com.techtrack.dtos.UpdateTransferDto;
+import com.techtrack.entity.Transfer;
+import com.techtrack.dtos.TransferRequest;
 import com.techtrack.entity.Angajat;
 import com.techtrack.entity.Echipament;
-import com.techtrack.entity.Transfer;
 import com.techtrack.exception.AngajatNotFoundException;
 import com.techtrack.exception.EchipamentNotFoundException;
 import com.techtrack.exception.TransferNotFoundException;
@@ -24,46 +23,52 @@ public class TransferServices {
     private final AngajatRepository angajatRepository;
 
     @Transactional
-    public TransferDto createTransfer(TransferDto request) {
+    public Transfer createTransfer(TransferRequest request)
+    {
         Transfer transfer = TransferMapper.toEntity(request);
-        Angajat angajat = angajatRepository.findById(request.getEfectuatDe()).orElseThrow(
-                AngajatNotFoundException::new);
-        Echipament echipament = echipamentRepository.findById(request.getEchipament()).orElseThrow(
-                EchipamentNotFoundException::new);
+        Angajat angajat = angajatRepository
+                .findById(request.getEfectuatDe())
+                .orElseThrow(AngajatNotFoundException::new);
+        Echipament echipament = echipamentRepository
+                .findById(request.getEchipament())
+                .orElseThrow(EchipamentNotFoundException::new);
         transfer.setEchipament(echipament);
         transfer.setEfectuatDe(angajat);
-        transferRepository.save(transfer);
-        return TransferMapper.toDto(transfer);
+        return transferRepository.save(transfer);
     }
 
     @Transactional
-    public TransferDto updateTransfer(UpdateTransferDto request, Long id) {
-        Transfer transfer = transferRepository.findById(id).orElseThrow(
-                TransferNotFoundException::new);
-        Angajat angajat = angajatRepository.findById(request.getEfectuatDe()).orElseThrow(
-                AngajatNotFoundException::new);
-        Echipament echipament = echipamentRepository.findById(request.getEchipament()).orElseThrow(
-                AngajatNotFoundException::new);
+    public Transfer updateTransfer(TransferRequest request, Long id)
+    {
+        Transfer transfer = transferRepository
+                .findById(id)
+                .orElseThrow(TransferNotFoundException::new);
+        Angajat angajat = angajatRepository
+                .findById(request.getEfectuatDe())
+                .orElseThrow(AngajatNotFoundException::new);
+        Echipament echipament = echipamentRepository
+                .findById(request.getEchipament())
+                .orElseThrow(AngajatNotFoundException::new);
 
         transfer.setEchipament(echipament);
         transfer.setEfectuatDe(angajat);
         transfer.setDataTransfer(request.getDataTransfer());
         transfer.setLocatieVeche(request.getLocatieVeche());
         transfer.setLocatieNoua(request.getLocatieNoua());
-        transferRepository.save(transfer);
-        return TransferMapper.toDto(transfer);
+        return transferRepository.save(transfer);
     }
 
-    public TransferDto getTransfer(Long id) {
-        Transfer  transfer = transferRepository.findById(id).orElseThrow(
+    public Transfer getTransfer(Long id)
+    {
+        return transferRepository.findById(id).orElseThrow(
                 TransferNotFoundException::new);
-        return TransferMapper.toDto(transfer);
     }
 
     @Transactional
     public void deleteTransfer(Long id) {
-        Transfer transfer = transferRepository.findById(id).orElseThrow(
-                TransferNotFoundException::new);
+        Transfer transfer = transferRepository
+                .findById(id)
+                .orElseThrow(TransferNotFoundException::new);
         transferRepository.delete(transfer);
     }
 }

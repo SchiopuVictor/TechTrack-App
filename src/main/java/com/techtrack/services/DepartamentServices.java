@@ -18,36 +18,49 @@ import java.util.List;
 public class DepartamentServices {
     private final DepartamentRepository departamentRepository;
 
-    public Departament getDepartament(Long id) {
-        return departamentRepository.findById(id).orElseThrow(
-                DepartmentNotFoundException::new);
+    public Departament getDepartament(Long id)
+    {
+        return departamentRepository.findById(id)
+                .orElseThrow(DepartmentNotFoundException::new);
     }
 
     @Transactional
-    public Departament createDepartament(DepartamentRequest request) {
+    public Departament createDepartament(DepartamentRequest request)
+    {
         Departament deptEntity = DepartamentMapper.toEntity(request);
         return departamentRepository.save(deptEntity);
     }
     @Transactional
-    public Departament updateDepartament(DepartamentResponse request, Long id) {
-        Departament departament = departamentRepository.findById(id).orElseThrow(
-                DepartmentNotFoundException::new);
+    public Departament updateDepartament(DepartamentResponse request, Long id)
+    {
+        Departament departament = departamentRepository
+                .findById(id)
+                .orElseThrow(DepartmentNotFoundException::new);
+
         departament.setDescriere(request.getDescriere());
         departament.setDenumire(request.getDenumire());
         return departamentRepository.save(departament);
     }
+
     @Transactional
-    public void deleteDepartament(Long id) {
-        Departament departament = departamentRepository.findById(id).orElseThrow(
-                DepartmentNotFoundException::new);
+    public void deleteDepartament(Long id)
+    {
+        Departament departament = departamentRepository
+                .findById(id)
+                .orElseThrow(DepartmentNotFoundException::new);
         departamentRepository.delete(departament);
     }
 
-    public List<Departament> getDepartamentByDenumire(String denumire) {
-        List<Departament> denumireDto = departamentRepository.findByDenumire(denumire);
-        if (denumireDto.isEmpty()) {
+    public List<Departament> getDepartamentByDenumire(String denumire)
+    {
+        List<Departament> denumireDto = departamentRepository
+                .findByDenumire(denumire);
+
+        if (denumireDto.isEmpty())
+        {
             throw new DepartamentNameNotFoundException();
         }
+
         return denumireDto;
     }
 }

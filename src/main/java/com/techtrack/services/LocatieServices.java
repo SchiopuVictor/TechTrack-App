@@ -2,7 +2,6 @@ package com.techtrack.services;
 
 import com.techtrack.entity.Locatie;
 import com.techtrack.dtos.LocationRequest;
-import com.techtrack.entity.Locatie;
 import com.techtrack.exception.LocationNotFoundException;
 import com.techtrack.mapper.LocatieMapper;
 import com.techtrack.repository.LocatieRepository;
@@ -22,8 +21,9 @@ public class LocatieServices {
 
     @Transactional
     public Locatie updateLocation(LocationRequest request, Long id){
-        Locatie locatie = locationRepository.findById(id).orElseThrow(
-                LocationNotFoundException::new);
+        Locatie locatie = locationRepository
+                .findById(id)
+                .orElseThrow(LocationNotFoundException::new);
 
         locatie.setDenumire(request.getDenumire());
         locatie.setEtaj(request.getEtaj());
@@ -34,15 +34,19 @@ public class LocatieServices {
     }
 
     @Transactional
-    public void deleteLocation( Long id){
-        Locatie location = locationRepository.findById(id).orElseThrow(
-                LocationNotFoundException::new);
+    public void deleteLocation(Long id)
+    {
+        Locatie location = locationRepository
+                .findById(id)
+                .orElseThrow(LocationNotFoundException::new);
         locationRepository.delete(location);
     }
 
-    public Locatie getLocation(Long id){
-        return locationRepository.findById(id).orElseThrow(
-                LocationNotFoundException::new);
+    public Locatie getLocation(Long id)
+    {
+        return locationRepository
+                .findById(id)
+                .orElseThrow(LocationNotFoundException::new);
     }
 
 }

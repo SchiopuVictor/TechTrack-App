@@ -17,7 +17,7 @@ import java.time.LocalDate;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class EchipamentDto {
+public class EchipamentRequest {
     @NotEmpty(message = "this field is important!!")
     private String denumire;
     @NotEmpty(message = "this must be completed")

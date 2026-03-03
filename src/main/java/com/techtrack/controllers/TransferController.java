@@ -1,7 +1,8 @@
 package com.techtrack.controllers;
 
-import com.techtrack.dtos.TransferDto;
-import com.techtrack.dtos.UpdateTransferDto;
+import com.techtrack.dtos.TransferResponse;
+import com.techtrack.dtos.TransferRequest;
+import com.techtrack.mapper.TransferMapper;
 import com.techtrack.services.TransferServices;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -15,35 +16,36 @@ public class TransferController {
     private TransferServices transferServices;
 
     @PostMapping
-    public ResponseEntity<TransferDto> createTransfer(
-            @Valid @RequestBody TransferDto request
-    ) {
-        TransferDto transferDto = transferServices.createTransfer(request);
-        return ResponseEntity.ok().body(transferDto);
-
+    public ResponseEntity<TransferResponse> createTransfer(
+            @Valid @RequestBody TransferRequest request)
+    {
+        return ResponseEntity.ok().body(TransferMapper
+                .toDto(transferServices.createTransfer(request)));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TransferDto> updateTransfer(
+    public ResponseEntity<TransferResponse> updateTransfer(
             @PathVariable Long id,
-            @Valid @RequestBody UpdateTransferDto request
-    ) {
-        TransferDto transferDto = transferServices.updateTransfer(request, id);
-        return ResponseEntity.ok().body(transferDto);
+            @Valid @RequestBody TransferRequest request)
+    {
+        return ResponseEntity.ok().body(TransferMapper
+                .toDto(transferServices.updateTransfer(request, id)));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTransfer(
-            @PathVariable Long id
-    ) {
+            @PathVariable Long id)
+    {
         transferServices.deleteTransfer(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<TransferDto> getTransfer(@PathVariable Long id) {
-        TransferDto transferDto = transferServices.getTransfer(id);
-        return ResponseEntity.ok().body(transferDto);
+    public ResponseEntity<TransferResponse> getTransfer(
+            @PathVariable Long id)
+    {
+        return ResponseEntity.ok().body(TransferMapper
+                .toDto(transferServices.getTransfer(id)));
     }
 
 }

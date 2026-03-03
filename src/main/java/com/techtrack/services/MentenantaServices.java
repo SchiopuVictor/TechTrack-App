@@ -1,7 +1,6 @@
 package com.techtrack.services;
 
-import com.techtrack.dtos.MentenantaDto;
-import com.techtrack.dtos.UpdateMentenantaDto;
+import com.techtrack.dtos.MentenantaRequest;
 import com.techtrack.entity.Echipament;
 import com.techtrack.entity.Mentenanta;
 import com.techtrack.entity.Status;
@@ -23,56 +22,55 @@ public class MentenantaServices {
     private final MentenantaRepository mentenantaRepository;
     private final EchipamentRepository echipamentRepository;
 
-
     @Transactional
-    public MentenantaDto createMentenanta(MentenantaDto request) {
+    public Mentenanta createMentenanta(MentenantaRequest request)
+    {
         Mentenanta mentenanta = MentenantaMapper.toEntity(request);
-        Echipament echipament = echipamentRepository.findById(request.getEchipamentId()).orElseThrow(
-                EchipamentNotFoundException::new);
-
+        Echipament echipament = echipamentRepository
+                .findById(request.getEchipamentId())
+                .orElseThrow(EchipamentNotFoundException::new);
         mentenanta.setEchipament(echipament);
-        mentenantaRepository.save(mentenanta);
-        return MentenantaMapper.toDto(mentenanta);
+        return mentenantaRepository.save(mentenanta);
     }
 
     @Transactional
-    public MentenantaDto updateMentenanta(UpdateMentenantaDto request, Long id) {
-        Mentenanta mentenanta = mentenantaRepository.findById(id).orElseThrow(
+    public Mentenanta updateMentenanta(MentenantaRequest request, Long id)
+    {
+        Mentenanta mentenanta = mentenantaRepository
+                .findById(id).orElseThrow(
                 MentenantaNotFoundException::new);
-        Echipament echipament = echipamentRepository.findById(request.getEchipamentId()).orElseThrow(
-                EchipamentNotFoundException::new);
+        Echipament echipament = echipamentRepository
+                .findById(request.getEchipamentId())
+                .orElseThrow(EchipamentNotFoundException::new);
         mentenanta.setEchipament(echipament);
         mentenanta.setDescriereProblema(request.getDescriereProblema());
         mentenanta.setCost(request.getCost());
         mentenanta.setStatus(request.getStatus());
         mentenanta.setDataRevenire(request.getDataRevenire());
         mentenanta.setDataTrimitere(request.getDataTrimitere());
-
-        mentenantaRepository.save(mentenanta);
-        return MentenantaMapper.toDto(mentenanta);
+        return mentenantaRepository.save(mentenanta);
 
     }
 
-    public MentenantaDto getMentenanta(Long id) {
-        Mentenanta mentenanta = mentenantaRepository.findById(id).orElseThrow(
+    public Mentenanta getMentenanta(Long id) {
+        return mentenantaRepository.findById(id).orElseThrow(
                 MentenantaNotFoundException::new);
-        return MentenantaMapper.toDto(mentenanta);
     }
 
     @Transactional
     public void deleteMentenanta(Long id) {
-        Mentenanta mentenanta = mentenantaRepository.findById(id).orElseThrow(
-                MentenantaNotFoundException::new);
-
+        Mentenanta mentenanta = mentenantaRepository
+                .findById(id)
+                .orElseThrow(MentenantaNotFoundException::new);
         mentenantaRepository.delete(mentenanta);
     }
 
-    public List<MentenantaDto> findByStatus(Status status) {
-        List<Mentenanta> mententanta = mentenantaRepository.findByStatus(status);
+    public List<Mentenanta> findByStatus(Status status) {
+        List<Mentenanta> mententanta = mentenantaRepository
+                .findByStatus(status);
         if (mententanta.isEmpty()) {
             throw new MentenantaStatusNotFoundException();
         }
-
-        return mententanta.stream().map(MentenantaMapper::toDto).toList();
+        return mententanta;
     }
 }

@@ -1,7 +1,8 @@
 package com.techtrack.controllers;
 
-import com.techtrack.dtos.LocationDto;
-import com.techtrack.dtos.UpdateLocationDto;
+import com.techtrack.dtos.LocationResponse;
+import com.techtrack.dtos.LocationRequest;
+import com.techtrack.mapper.LocatieMapper;
 import com.techtrack.services.LocatieServices;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -12,30 +13,28 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("location")
 public class LocatieController {
-
     private final LocatieServices locatieServices;
 
     @PostMapping
-    public ResponseEntity<LocationDto> createLocation(
-            @Valid @RequestBody LocationDto request) {
-        LocationDto locationDto = locatieServices.createLocation(request);
-        return ResponseEntity.ok().body(locationDto);
+    public ResponseEntity<LocationResponse> createLocation(
+            @Valid @RequestBody LocationRequest request) {
+        return ResponseEntity.ok().body(LocatieMapper
+                .toDto(locatieServices.createLocation(request)));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<LocationDto> updateLocation(
+    public ResponseEntity<LocationResponse> updateLocation(
             @PathVariable long id,
-            @Valid @RequestBody UpdateLocationDto request
-    ) {
-        LocationDto locationDto = locatieServices.updateLocation(request, id);
-        return ResponseEntity.ok().body(locationDto);
+            @Valid @RequestBody LocationRequest request) {
+        return ResponseEntity.ok().body(LocatieMapper
+                .toDto(locatieServices.updateLocation(request, id)));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<LocationDto> getLocation
+    public ResponseEntity<LocationResponse> getLocation
             (@PathVariable long id) {
-        LocationDto locationDto = locatieServices.getLocation(id);
-        return ResponseEntity.ok().body(locationDto);
+        return ResponseEntity.ok().body(LocatieMapper
+                .toDto(locatieServices.getLocation(id)));
     }
 
     @DeleteMapping("/{id}")

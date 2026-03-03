@@ -1,7 +1,7 @@
 package com.techtrack.services;
 
-import com.techtrack.dtos.LocationDto;
-import com.techtrack.dtos.UpdateLocationDto;
+import com.techtrack.entity.Locatie;
+import com.techtrack.dtos.LocationRequest;
 import com.techtrack.entity.Locatie;
 import com.techtrack.exception.LocationNotFoundException;
 import com.techtrack.mapper.LocatieMapper;
@@ -15,16 +15,13 @@ import org.springframework.stereotype.Service;
 public class LocatieServices {
     private final LocatieRepository locationRepository;
 
-
     @Transactional
-    public LocationDto createLocation( LocationDto request){
-        Locatie lcoation = LocatieMapper.toEntity(request);
-        locationRepository.save(lcoation);
-        return LocatieMapper.toDto(lcoation);
+    public Locatie createLocation(LocationRequest request){
+        return locationRepository.save(LocatieMapper.toEntity(request));
     }
 
     @Transactional
-    public LocationDto updateLocation(UpdateLocationDto request, Long id){
+    public Locatie updateLocation(LocationRequest request, Long id){
         Locatie locatie = locationRepository.findById(id).orElseThrow(
                 LocationNotFoundException::new);
 
@@ -33,7 +30,7 @@ public class LocatieServices {
         locatie.setCladire(request.getCladire());
         locatie.setDepartament(request.getDepartament());
         locationRepository.save(locatie);
-        return LocatieMapper.toDto(locatie);
+        return locationRepository.save(locatie);
     }
 
     @Transactional
@@ -43,10 +40,9 @@ public class LocatieServices {
         locationRepository.delete(location);
     }
 
-    public LocationDto getLocation( Long id){
-        Locatie location = locationRepository.findById(id).orElseThrow(
+    public Locatie getLocation(Long id){
+        return locationRepository.findById(id).orElseThrow(
                 LocationNotFoundException::new);
-        return LocatieMapper.toDto(location);
     }
 
 }

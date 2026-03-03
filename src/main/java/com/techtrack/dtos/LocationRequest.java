@@ -9,10 +9,9 @@ import lombok.NoArgsConstructor;
 
 @Data
 @Builder
-@NoArgsConstructor
 @AllArgsConstructor
-
-public class LocationDto {
+@NoArgsConstructor
+public class LocationRequest {
     @NotEmpty(message = "this must be completed")
     private String denumire;
     @NotEmpty(message = "this must be completed")
@@ -21,5 +20,4 @@ public class LocationDto {
     private byte etaj;
     @NotEmpty(message = "this must be completed")
     private String departament;
-
 }

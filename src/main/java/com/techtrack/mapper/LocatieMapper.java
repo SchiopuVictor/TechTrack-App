@@ -1,12 +1,13 @@
 package com.techtrack.mapper;
 
-import com.techtrack.dtos.LocationDto;
+import com.techtrack.dtos.LocationRequest;
+import com.techtrack.dtos.LocationResponse;
 import com.techtrack.entity.Locatie;
 
 
 public class LocatieMapper {
-  public static LocationDto toDto(Locatie location) {
-      return LocationDto.builder()
+  public static LocationResponse toDto(Locatie location) {
+      return LocationResponse.builder()
               .etaj(location.getEtaj())
               .cladire(location.getCladire())
               .denumire(location.getDenumire())
@@ -14,7 +15,7 @@ public class LocatieMapper {
               .build();
   }
 
-    public static Locatie toEntity(LocationDto location) {
+    public static Locatie toEntity(LocationRequest location) {
         return Locatie.builder()
                 .etaj(location.getEtaj())
                 .cladire(location.getCladire())

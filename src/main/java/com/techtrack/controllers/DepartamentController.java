@@ -1,7 +1,8 @@
 package com.techtrack.controllers;
 
-import com.techtrack.dtos.DepartamentDto;
-import com.techtrack.dtos.UpdateDepartamentDto;
+import com.techtrack.dtos.DepartamentRequest;
+import com.techtrack.dtos.DepartamentResponse;
+import com.techtrack.mapper.DepartamentMapper;
 import com.techtrack.services.DepartamentServices;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -17,26 +18,26 @@ public class DepartamentController {
     private final DepartamentServices departamentServices;
 
     @PostMapping
-    public ResponseEntity<DepartamentDto> createDepartament(
-            @Valid @RequestBody DepartamentDto request) {
-        DepartamentDto departamentDto = departamentServices.createDepartament(request);
-        return ResponseEntity.ok().body(departamentDto);
+    public ResponseEntity<DepartamentResponse> createDepartament(
+            @Valid @RequestBody DepartamentRequest request) {
+        return ResponseEntity.ok().body(DepartamentMapper
+                .toDto(departamentServices.createDepartament(request)));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<DepartamentDto> getDepartament(
+    public ResponseEntity<DepartamentResponse> getDepartament(
             @PathVariable Long id
     ) {
-        DepartamentDto departamentDto = departamentServices.getDepartament(id);
-        return ResponseEntity.ok().body(departamentDto);
+        return ResponseEntity.ok().body(DepartamentMapper
+                .toDto(departamentServices.getDepartament(id)));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<DepartamentDto> updateDepartament(
+    public ResponseEntity<DepartamentResponse> updateDepartament(
             @PathVariable Long id,
-            @Valid @RequestBody UpdateDepartamentDto request) {
-        DepartamentDto departamentDto = departamentServices.updateDepartament(request, id);
-        return ResponseEntity.ok().body(departamentDto);
+            @Valid @RequestBody DepartamentResponse request) {
+        return ResponseEntity.ok().body(DepartamentMapper
+                .toDto(departamentServices.updateDepartament(request,id)));
     }
 
     @DeleteMapping("/{id}")
@@ -49,7 +50,9 @@ public class DepartamentController {
     @GetMapping("/denumire")
     public ResponseEntity<?> getDepartamentsByDenumire(
             @RequestParam String denumire) {
-        List<DepartamentDto> denumireDto = departamentServices.getDepartamentByDenumire(denumire);
+        List<DepartamentResponse> denumireDto = departamentServices
+                .getDepartamentByDenumire(denumire)
+                .stream().map(DepartamentMapper::toDto).toList();
         return ResponseEntity.ok().body(denumireDto);
     }
 

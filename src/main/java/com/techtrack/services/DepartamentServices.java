@@ -1,7 +1,7 @@
 package com.techtrack.services;
 
-import com.techtrack.dtos.DepartamentDto;
-import com.techtrack.dtos.UpdateDepartamentDto;
+import com.techtrack.dtos.DepartamentRequest;
+import com.techtrack.dtos.DepartamentResponse;
 import com.techtrack.entity.Departament;
 import com.techtrack.exception.DepartamentNameNotFoundException;
 import com.techtrack.exception.DepartmentNotFoundException;
@@ -18,26 +18,23 @@ import java.util.List;
 public class DepartamentServices {
     private final DepartamentRepository departamentRepository;
 
-    public DepartamentDto getDepartament(Long id) {
-        Departament departament = departamentRepository.findById(id).orElseThrow(
+    public Departament getDepartament(Long id) {
+        return departamentRepository.findById(id).orElseThrow(
                 DepartmentNotFoundException::new);
-        return DepartamentMapper.toDto(departament);
     }
 
     @Transactional
-    public DepartamentDto createDepartament(DepartamentDto request) {
+    public Departament createDepartament(DepartamentRequest request) {
         Departament deptEntity = DepartamentMapper.toEntity(request);
-        departamentRepository.save(deptEntity);
-        return DepartamentMapper.toDto(deptEntity);
+        return departamentRepository.save(deptEntity);
     }
     @Transactional
-    public DepartamentDto updateDepartament(UpdateDepartamentDto request, Long id) {
+    public Departament updateDepartament(DepartamentResponse request, Long id) {
         Departament departament = departamentRepository.findById(id).orElseThrow(
                 DepartmentNotFoundException::new);
         departament.setDescriere(request.getDescriere());
         departament.setDenumire(request.getDenumire());
-        departamentRepository.save(departament);
-        return DepartamentMapper.toDto(departament);
+        return departamentRepository.save(departament);
     }
     @Transactional
     public void deleteDepartament(Long id) {
@@ -46,11 +43,11 @@ public class DepartamentServices {
         departamentRepository.delete(departament);
     }
 
-    public List<DepartamentDto> getDepartamentByDenumire(String denumire) {
+    public List<Departament> getDepartamentByDenumire(String denumire) {
         List<Departament> denumireDto = departamentRepository.findByDenumire(denumire);
         if (denumireDto.isEmpty()) {
             throw new DepartamentNameNotFoundException();
         }
-        return denumireDto.stream().map(DepartamentMapper::toDto).toList();
+        return denumireDto;
     }
 }

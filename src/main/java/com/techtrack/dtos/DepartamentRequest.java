@@ -1,10 +1,16 @@
 package com.techtrack.dtos;
 
 import jakarta.validation.constraints.NotEmpty;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
-public class UpdateDepartamentDto {
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class DepartamentRequest {
     @NotEmpty(message = "this must be completed")
     private String denumire;
     @NotEmpty(message = "this field is important!!")

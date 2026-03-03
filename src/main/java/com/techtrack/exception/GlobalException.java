@@ -15,7 +15,7 @@ public class GlobalException {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<HashMap<String, String>> handleException(MethodArgumentNotValidException ex) {
-        HashMap<String,String> errors = new HashMap<String, String>();
+        HashMap<String,String> errors = new HashMap<>();
         ex.getBindingResult().getAllErrors().forEach((error) -> {
             errors.put(error.getObjectName(), error.getDefaultMessage());
         });

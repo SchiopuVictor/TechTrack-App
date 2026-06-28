@@ -53,30 +53,7 @@ public class SecurityConfig {
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(c-> c
-                        .requestMatchers(HttpMethod.POST,"/angajat/**")
-                        .hasRole(Functie.PROFESOR.name())
-                        .requestMatchers(HttpMethod.DELETE,"/angajat/**")
-                        .hasRole(Functie.PROFESOR.name())
-                        .requestMatchers(HttpMethod.POST,"/echipament/**")
-                        .hasRole(Functie.PROFESOR.name())
-                        .requestMatchers(HttpMethod.DELETE,"/echipament/**")
-                        .hasRole(Functie.PROFESOR.name())
-                        .requestMatchers(HttpMethod.POST,"/dep/**")
-                        .hasRole(Functie.PROFESOR.name())
-                        .requestMatchers(HttpMethod.DELETE,"/dep/**")
-                        .hasRole(Functie.PROFESOR.name())
-                        .requestMatchers(HttpMethod.POST,"/location/**")
-                        .hasRole(Functie.PROFESOR.name())
-                        .requestMatchers(HttpMethod.DELETE,"/location/**")
-                        .hasRole(Functie.PROFESOR.name())
-                        .requestMatchers(HttpMethod.POST,"/transfer/**")
-                        .hasRole(Functie.PROFESOR.name())
-                        .requestMatchers(HttpMethod.DELETE,"/transfer/**")
-                        .hasRole(Functie.PROFESOR.name())
-                        .requestMatchers(HttpMethod.POST,"/mentenanta/**")
-                        .hasRole(Functie.PROFESOR.name())
-                        .requestMatchers(HttpMethod.DELETE,"/mentenanta/**")
-                        .hasRole(Functie.PROFESOR.name())
+
                         .requestMatchers(
                                 "/v3/api-docs/**",
                                 "/swagger-ui/**",
@@ -84,8 +61,15 @@ public class SecurityConfig {
                         ).permitAll()
                         .requestMatchers("/auth/login").permitAll()
                         .requestMatchers("/auth/refresh").permitAll()
-                        .requestMatchers("/admin/hello").hasRole(Functie.PROFESOR.name())
-                        .anyRequest().authenticated()
+                        .requestMatchers("/admin/hello").permitAll()
+
+                        .requestMatchers("/angajat/").permitAll()
+                        .requestMatchers("/echipament/**").permitAll()
+                        .requestMatchers("/dep/**").permitAll()
+                        .requestMatchers("/location/**").permitAll()
+                        .requestMatchers("/transfer/**").permitAll()
+                        .requestMatchers("/mentenanta/**").permitAll()
+                .anyRequest().authenticated()
                 ).addFilterBefore(jwtAuthentificationFilter, UsernamePasswordAuthenticationFilter.class)
                 .exceptionHandling(c->{
                     c.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED));

@@ -40,12 +40,20 @@ public class JwtAuthentificationFilter extends OncePerRequestFilter {
         }
 
         String token = authHeader.replace("Bearer ", "");
+
         Jwt jwt = jwtServices.parseToken(token);
-        Angajat angajat = angajatRepository.findById(jwt.getAngajatId(token)).orElseThrow(AngajatNotFoundException::new);
+
+        if (jwt == null || jwt.isExpired()) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        Angajat angajat = angajatRepository.findById(jwt.getAngajatId(token))
+                .orElseThrow(AngajatNotFoundException::new);
         String angajatToken = angajat.getToken();
 
-        if (jwt == null || jwt.isExpired() || !angajatToken.equals(token)) {
-            filterChain.doFilter(request, response);
+        if(angajatToken.equals(token)){
+            filterChain.doFilter(request,response);
             return;
         }
 
